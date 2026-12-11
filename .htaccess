@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Deny access to sensitive directories
+    RewriteRule ^(app|config|database|storage|views|routes|bin|tests)/ - [F,L]
+    RewriteRule ^(\.env|\.git) - [F,L]
+
+    # Route all requests to public/
+    RewriteRule ^$ public/ [L]
+    RewriteRule (.*) public/$1 [L]
+</IfModule>
